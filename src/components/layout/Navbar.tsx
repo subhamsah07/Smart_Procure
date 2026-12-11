@@ -20,6 +20,7 @@ import { LANGUAGES, SupportedLanguage, normalizeLanguage } from '../../i18n';
 import { SmartProcureLogo } from '../ui/SmartProcureLogo';
 import { HelpModal } from '../landing/HelpModal';
 import { IvrSupportModal } from '../landing/IvrSupportModal';
+import { PWAInstallButton } from '../common/PWAInstallButton';
 
 export interface NavbarProps {
   darkMode?: boolean;
@@ -318,6 +319,9 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
               )}
             </div>
 
+            {/* Install App (PWA) */}
+            <PWAInstallButton variant="navbar" darkMode={darkMode} />
+
             {/* Quick Link to Farmer Dashboard */}
             <Link to="/dashboard" className="ml-1">
               <button
@@ -484,6 +488,13 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
                   <span className="truncate">{t('nav.feedback', 'Feedback')}</span>
                 </button>
               </div>
+
+              {/* Install App (PWA) */}
+              <PWAInstallButton
+                variant="full"
+                darkMode={darkMode}
+                onActionComplete={() => setMobileMenuOpen(false)}
+              />
 
               {/* Farmer Dashboard CTA */}
               <Link to="/dashboard" onClick={() => setMobileMenuOpen(false)} className="w-full pt-1">

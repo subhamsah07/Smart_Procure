@@ -54,10 +54,7 @@ const DemoVideoCard: React.FC<DemoVideoCardProps> = ({ title, subtitle, src, alt
         </span>
       </div>
 
-      <div
-        className="relative group rounded-xl overflow-hidden bg-black aspect-video shadow-md border border-slate-700/50 cursor-pointer"
-        onClick={togglePlay}
-      >
+      <div className="relative group rounded-xl overflow-hidden bg-black aspect-video shadow-md border border-slate-700/50">
         <video
           ref={videoRef}
           controls
@@ -506,8 +503,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
             <DemoVideoCard
               title={t('nav.howToRegisterVideoTitle', 'How to register as farmer')}
               subtitle={t('nav.howToRegisterVideoDesc', 'Step-by-step registration and profile verification walkthrough')}
-              src="/farmer-registration.mp4"
-              altSrc="/Farmer registration(1).mp4"
+              src="/assets/aistudio/Farmer_resigtration__1__d2ab2957.mp4"
               darkMode={darkMode}
             />
 
@@ -515,8 +511,7 @@ export const HelpModal: React.FC<HelpModalProps> = ({
             <DemoVideoCard
               title={t('nav.howToBookVideoTitle', 'How to book procurement')}
               subtitle={t('nav.howToBookVideoDesc', 'Step-by-step procurement slot and token booking guide')}
-              src="/farmer booking(1).mp4"
-              altSrc="/farmer-booking.mp4"
+              src="/assets/aistudio/Farmer_booking__1__55d2e537.mp4"
               darkMode={darkMode}
             />
           </div>

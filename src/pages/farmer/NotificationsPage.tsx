@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Bell, Check, Clock, AlertTriangle, Info, CheckCircle2, Loader2 } from 'lucide-react';
+import { Bell, Check, Clock, AlertTriangle, Info, CheckCircle2, Loader2, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/ui/Button';
 import { notificationService } from '../../services/notificationService';
@@ -9,6 +9,7 @@ export const NotificationsPage: React.FC = () => {
   const { t } = useTranslation();
   const [notifications, setNotifications] = React.useState<SystemNotification[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
+  const [isClearing, setIsClearing] = React.useState(false);
 
   const fetchNotifications = React.useCallback(async () => {
     try {
@@ -42,6 +43,16 @@ export const NotificationsPage: React.FC = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
   };
 
+  const handleClearAll = async () => {
+    setIsClearing(true);
+    try {
+      await notificationService.clearAllNotifications();
+      setNotifications([]);
+    } finally {
+      setIsClearing(false);
+    }
+  };
+
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -55,10 +66,22 @@ export const NotificationsPage: React.FC = () => {
         </div>
 
         {notifications.length > 0 && (
-          <Button variant="outline" size="sm" onClick={handleMarkAllRead} className="gap-1.5 text-xs">
-            <Check className="h-3.5 w-3.5" />
-            <span>{t('notifications.markAllRead', 'Mark all as read')}</span>
-          </Button>
+          <div className="flex items-center gap-2 flex-wrap">
+            <Button variant="outline" size="sm" onClick={handleMarkAllRead} className="gap-1.5 text-xs">
+              <Check className="h-3.5 w-3.5" />
+              <span>{t('notifications.markAllRead', 'Mark all as read')}</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleClearAll}
+              disabled={isClearing}
+              className="gap-1.5 text-xs text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              <span>{t('notifications.clearAll', 'Clear all')}</span>
+            </Button>
+          </div>
         )}
       </div>
 

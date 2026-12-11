@@ -27,6 +27,7 @@ import { notificationService } from '../../services/notificationService';
 import { LANGUAGES, SupportedLanguage, normalizeLanguage } from '../../i18n';
 import { useTranslation } from 'react-i18next';
 import { HelpModal } from '../landing/HelpModal';
+import { PWAInstallButton } from '../common/PWAInstallButton';
 
 interface FarmerLayoutProps {
   children: React.ReactNode;
@@ -200,6 +201,9 @@ export const FarmerLayout: React.FC<FarmerLayoutProps> = ({ children }) => {
                 </span>
               )}
             </Link>
+
+            {/* Install SmartProcure App (PWA) */}
+            <PWAInstallButton variant="compact" darkMode={darkMode} />
 
             {/* Demo Videos / Help & Support */}
             <button
@@ -377,6 +381,8 @@ export const FarmerLayout: React.FC<FarmerLayoutProps> = ({ children }) => {
 
           {/* Account & Logout in Sidebar */}
           <div className="p-4 border-t border-slate-200 dark:border-neutral-800 space-y-2">
+            <PWAInstallButton variant="full" darkMode={darkMode} />
+
             <button
               type="button"
               onClick={() => {
@@ -448,6 +454,12 @@ export const FarmerLayout: React.FC<FarmerLayoutProps> = ({ children }) => {
               </div>
 
               <div className="p-4 border-t border-slate-200 dark:border-neutral-800 space-y-2">
+                <PWAInstallButton
+                  variant="full"
+                  darkMode={darkMode}
+                  onActionComplete={() => setMobileMenuOpen(false)}
+                />
+
                 <button
                   type="button"
                   onClick={() => {

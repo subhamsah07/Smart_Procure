@@ -8,6 +8,42 @@ import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { isValidUuid } from '../lib/utils';
 
 const LOCAL_NOTIFICATIONS_KEY = 'smartprocure_farmer_notifications';
+const CLEARED_NOTIFICATION_IDS_KEY = 'smartprocure_cleared_notification_ids';
+const CLEARED_NOTIFICATION_KEYS_KEY = 'smartprocure_cleared_notification_keys';
+
+function getNotificationDedupKey(n: {
+  recipientId?: string;
+  bookingId?: string;
+  title: string;
+  message: string;
+}): string {
+  if (n.bookingId) {
+    return `booking::${n.bookingId}::${n.title}`;
+  }
+  return `msg::${n.recipientId || ''}::${n.title}::${n.message}`;
+}
+
+function loadStringSet(key: string): Set<string> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveStringSet(key: string, values: Set<string>): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const arr = Array.from(values).slice(-500);
+    localStorage.setItem(key, JSON.stringify(arr));
+  } catch {
+    // Ignore storage quota or environment errors
+  }
+}
 
 function mapDbNotificationToUi(n: any): SystemNotification {
   let type: SystemNotification['type'] = 'GENERAL_ADVISORY';
@@ -63,6 +99,12 @@ class NotificationService {
   private channel: any = null;
 
   private recordNotification(notif: SystemNotification): void {
+    const clearedIds = loadStringSet(CLEARED_NOTIFICATION_IDS_KEY);
+    const clearedKeys = loadStringSet(CLEARED_NOTIFICATION_KEYS_KEY);
+    if (clearedIds.has(notif.id) || clearedKeys.has(getNotificationDedupKey(notif))) {
+      return;
+    }
+
     // Avoid duplicate in memory
     const existingIdx = this.notifications.findIndex(n => n.id === notif.id);
     if (existingIdx >= 0) {
@@ -132,12 +174,72 @@ class NotificationService {
       map.set(n.id, n);
     }
 
-    const merged = Array.from(map.values()).sort(
-      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
+    const clearedIds = loadStringSet(CLEARED_NOTIFICATION_IDS_KEY);
+    const clearedKeys = loadStringSet(CLEARED_NOTIFICATION_KEYS_KEY);
+
+    const merged = Array.from(map.values())
+      .filter((n) => !clearedIds.has(n.id) && !clearedKeys.has(getNotificationDedupKey(n)))
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
     this.notifications = merged;
     return merged;
+  }
+
+  async clearAllNotifications(): Promise<void> {
+    const clearedIds = loadStringSet(CLEARED_NOTIFICATION_IDS_KEY);
+    const clearedKeys = loadStringSet(CLEARED_NOTIFICATION_KEYS_KEY);
+
+    const allKnown = [...this.notifications, ...loadLocalNotifications()];
+    for (const n of allKnown) {
+      if (n.id) clearedIds.add(n.id);
+      clearedKeys.add(getNotificationDedupKey(n));
+    }
+
+    this.notifications = [];
+    saveLocalNotifications([]);
+    saveStringSet(CLEARED_NOTIFICATION_IDS_KEY, clearedIds);
+    saveStringSet(CLEARED_NOTIFICATION_KEYS_KEY, clearedKeys);
+
+    if (isSupabaseConfigured()) {
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+          // Also fetch any remote notifications so their IDs/keys are recorded as cleared before mutating
+          const { data: remoteRows } = await supabase
+            .from('notifications')
+            .select('*')
+            .eq('farmer_id', user.id);
+
+          if (Array.isArray(remoteRows)) {
+            for (const row of remoteRows) {
+              const mapped = mapDbNotificationToUi(row);
+              clearedIds.add(mapped.id);
+              clearedKeys.add(getNotificationDedupKey(mapped));
+            }
+            saveStringSet(CLEARED_NOTIFICATION_IDS_KEY, clearedIds);
+            saveStringSet(CLEARED_NOTIFICATION_KEYS_KEY, clearedKeys);
+          }
+
+          // Mark as read remotely and attempt deletion (gracefully handles RLS if DELETE policy is absent)
+          await supabase.from('notifications').update({ read: true }).eq('farmer_id', user.id);
+          await supabase.from('notifications').delete().eq('farmer_id', user.id);
+        }
+      } catch (err) {
+        console.warn('Supabase clear notifications fallback notice:', err);
+      }
+    }
+
+    this.listeners.forEach((listener) => {
+      try {
+        listener(undefined);
+      } catch (err) {
+        console.warn('[NotificationService] Error executing notification listener:', err);
+      }
+    });
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('smartprocure_notification_updated', { detail: { cleared: true } }));
+    }
   }
 
   async markAsRead(id: string): Promise<void> {
@@ -179,6 +281,18 @@ class NotificationService {
     message: string;
   }): Promise<SystemNotification | null> {
     const validBookingId = params.bookingId && isValidUuid(params.bookingId) ? params.bookingId : null;
+
+    // Do not recreate notifications that the farmer has already cleared
+    const clearedKeys = loadStringSet(CLEARED_NOTIFICATION_KEYS_KEY);
+    const incomingKey = getNotificationDedupKey({
+      recipientId: params.farmerId,
+      bookingId: validBookingId || params.bookingId || undefined,
+      title: params.title,
+      message: params.message,
+    });
+    if (clearedKeys.has(incomingKey)) {
+      return null;
+    }
 
     // Local idempotency check: only deduplicate if the EXACT SAME notification for this specific booking already exists
     const existingLocal = this.notifications.find((n) => {

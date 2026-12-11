@@ -82,68 +82,68 @@ export const Home: React.FC = () => {
   // 6 Previous Core Points for "Why SmartProcure" with High-Impact Red, Orange, Yellow & Green Color Combinations
   const whyPoints = [
     {
-      title: t('landing.whyPoint1', 'Less Waiting'),
-      desc: t('landing.whyPoint1Desc', 'Eliminates overnight tractor queues. Arrive during your verified scheduled window.'),
+      title: t('landing.benefit1Title', 'Less Waiting'),
+      desc: t('landing.benefit1Desc', 'Eliminates overnight tractor queues. Arrive during your verified scheduled window.'),
       icon: Clock,
-      stat: t('landing.whyPoint1Stat', '0 Overnight Delay'),
+      stat: t('landing.benefit1Stat', '0 Overnight Delay'),
       iconBg: 'bg-red-500/15 text-red-600 dark:text-red-400 border border-red-400/40 shadow-xs',
       statColor: 'text-red-600 dark:text-red-400',
-      badge: t('landing.whyPoint1Badge', 'Immediate Gate Entry'),
+      badge: t('landing.benefit1Badge', 'Immediate Gate Entry'),
       badgeClass: 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/40',
       cardHover: 'hover:border-red-500 dark:hover:border-red-600 hover:shadow-red-900/20'
     },
     {
-      title: t('landing.whyPoint2', 'Transparent Queue'),
-      desc: t('landing.whyPoint2Desc', 'Algorithmic turn allocation ensures zero favoritism or arbitrary queue jumping.'),
+      title: t('landing.benefit2Title', 'Transparent Queue'),
+      desc: t('landing.benefit2Desc', 'Algorithmic turn allocation ensures zero favoritism or arbitrary queue jumping.'),
       icon: ShieldCheck,
-      stat: t('landing.whyPoint2Stat', 'Zero Favoritism & Bias'),
+      stat: t('landing.benefit2Stat', 'Zero Favoritism & Bias'),
       iconBg: 'bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-400/40 shadow-xs',
       statColor: 'text-orange-600 dark:text-orange-400',
-      badge: t('landing.whyPoint2Badge', 'Algorithmic Queue'),
+      badge: t('landing.benefit2Badge', 'Algorithmic Queue'),
       badgeClass: 'bg-orange-500/15 text-orange-700 dark:text-orange-300 border-orange-500/40',
       cardHover: 'hover:border-orange-500 dark:hover:border-orange-600 hover:shadow-orange-900/20'
     },
     {
-      title: t('landing.whyPoint3', 'Real-Time Updates'),
-      desc: t('landing.whyPoint3Desc', 'Dynamic ETAs update automatically if weighbridge operations encounter delays.'),
+      title: t('landing.benefit3Title', 'Real-Time Updates'),
+      desc: t('landing.benefit3Desc', 'Dynamic ETAs update automatically if weighbridge operations encounter delays.'),
       icon: Activity,
-      stat: t('landing.whyPoint3Stat', 'Live Dynamic ETA'),
+      stat: t('landing.benefit3Stat', 'Live Dynamic ETA'),
       iconBg: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-400/40 shadow-xs',
       statColor: 'text-amber-700 dark:text-amber-300',
-      badge: t('landing.whyPoint3Badge', 'Live Status Alerts'),
+      badge: t('landing.benefit3Badge', 'Live Status Alerts'),
       badgeClass: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/40',
       cardHover: 'hover:border-amber-500 dark:hover:border-amber-600 hover:shadow-amber-900/20'
     },
     {
-      title: t('landing.whyPoint4', 'IVR Support'),
-      desc: t('landing.whyPoint4Desc', 'IVR support which helps rural farmers book appointments and receive timely updates regarding procurement.'),
+      title: t('landing.benefit4Title', 'IVR Support'),
+      desc: t('landing.benefit4Desc', 'IVR support which helps rural farmers book appointments and receive timely updates regarding procurement.'),
       icon: PhoneCall,
-      stat: t('landing.whyPoint4Stat', '1800-180-1551 Toll-Free'),
+      stat: t('landing.benefit4Stat', '1800-180-1551 Toll-Free'),
       iconBg: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-400/40 shadow-xs',
       statColor: 'text-emerald-700 dark:text-emerald-400',
-      badge: t('landing.whyPoint4Badge', '24x7 Rural Hotline'),
+      badge: t('landing.benefit4Badge', '24x7 Rural Hotline'),
       badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40',
       cardHover: 'hover:border-emerald-500 dark:hover:border-emerald-600 hover:shadow-emerald-900/20'
     },
     {
-      title: t('landing.whyPoint5', 'Payment Visibility'),
-      desc: t('landing.whyPoint5Desc', 'End-to-end DBT bank credit tracking with instant digital receipt issuance.'),
+      title: t('landing.benefit5Title', 'Payment Visibility'),
+      desc: t('landing.benefit5Desc', 'End-to-end DBT bank credit tracking with instant digital receipt issuance.'),
       icon: CreditCard,
-      stat: t('landing.whyPoint5Stat', '48-72h Direct DBT Credit'),
+      stat: t('landing.benefit5Stat', '48-72h Direct DBT Credit'),
       iconBg: 'bg-yellow-500/15 text-yellow-700 dark:text-yellow-400 border border-yellow-400/40 shadow-xs',
       statColor: 'text-yellow-700 dark:text-yellow-400',
-      badge: t('landing.whyPoint5Badge', 'Verified Bank PFMS'),
+      badge: t('landing.benefit5Badge', 'Verified Bank PFMS'),
       badgeClass: 'bg-yellow-500/15 text-yellow-800 dark:text-yellow-300 border-yellow-500/40',
       cardHover: 'hover:border-yellow-500 dark:hover:border-yellow-600 hover:shadow-yellow-900/20'
     },
     {
-      title: t('landing.whyPoint6', 'Zero Middlemen'),
-      desc: t('landing.whyPoint6Desc', 'Direct farmer-to-mandi procurement eliminates unauthorized agents, illicit cuts, and unfair bias.'),
+      title: t('landing.benefit6Title', 'Zero Middlemen'),
+      desc: t('landing.benefit6Desc', 'Direct farmer-to-mandi procurement eliminates unauthorized agents, illicit cuts, and unfair bias.'),
       icon: Scale,
-      stat: t('landing.whyPoint6Stat', '100% Direct MSP Payout'),
+      stat: t('landing.benefit6Stat', '100% Direct MSP Payout'),
       iconBg: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-400/40 shadow-xs',
       statColor: 'text-rose-600 dark:text-rose-400',
-      badge: t('landing.whyPoint6Badge', 'No Middlemen Cuts'),
+      badge: t('landing.benefit6Badge', 'No Middlemen Cuts'),
       badgeClass: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40',
       cardHover: 'hover:border-rose-500 dark:hover:border-rose-600 hover:shadow-rose-900/20'
     },
@@ -322,7 +322,7 @@ export const Home: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {whyPoints.map((b) => {
                 const IconComponent = b.icon;
-                const isIvrCard = b.title.includes('IVR') || b.title === t('landing.whyPoint4', 'IVR Support');
+                const isIvrCard = b.title.includes('IVR') || b.title === t('landing.benefit4Title', 'IVR Support');
                 return (
                   <div
                     key={b.title}

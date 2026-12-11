@@ -27,10 +27,12 @@ import { AdminNotifications } from './pages/admin/AdminNotifications';
 import { AdminSettings } from './pages/admin/AdminSettings';
 import { AdminProtectedRoute } from './components/admin/AdminProtectedRoute';
 import { AdminLayout } from './components/admin/AdminLayout';
+import { OfflineIndicator } from './components/common/OfflineIndicator';
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <Routes>
       {/* Public Pages */}
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
@@ -300,5 +302,7 @@ export default function App() {
       {/* Fallback */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    <OfflineIndicator />
+    </>
   );
 }
