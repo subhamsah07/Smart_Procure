@@ -319,7 +319,7 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
               )}
             </div>
 
-            {/* Install App (PWA) */}
+            {/* Download App Button */}
             <PWAInstallButton variant="navbar" darkMode={darkMode} />
 
             {/* Quick Link to Farmer Dashboard */}
@@ -336,6 +336,8 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
 
           {/* Mobile Right Controls */}
           <div className="flex md:hidden items-center gap-2">
+            <PWAInstallButton variant="navbar" darkMode={darkMode} />
+
             {onToggleTheme && (
               <button
                 type="button"

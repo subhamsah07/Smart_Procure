@@ -39,14 +39,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
       return 'w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors cursor-pointer';
     }
     if (variant === 'compact') {
-      return 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-xs font-bold transition-colors cursor-pointer';
+      return 'p-2 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-emerald-600 dark:text-emerald-400 hover:bg-slate-50 dark:hover:bg-neutral-900 transition-colors cursor-pointer shrink-0';
     }
     return darkMode
-      ? 'flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-700/70 bg-emerald-950/50 text-emerald-300 hover:bg-emerald-900/60 text-xs sm:text-sm font-bold transition-colors cursor-pointer'
-      : 'flex items-center gap-1.5 px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs sm:text-sm font-bold transition-colors cursor-pointer';
+      ? 'p-2 rounded-lg border border-neutral-800 bg-neutral-900 text-emerald-400 hover:bg-neutral-800 hover:border-emerald-700 transition-colors cursor-pointer shrink-0'
+      : 'p-2 rounded-lg border border-slate-200 bg-white text-emerald-600 hover:bg-slate-50 hover:border-emerald-300 transition-colors cursor-pointer shrink-0';
   })();
 
-  const label = isIOS ? 'Install on iOS' : 'Install App';
+  const label = isIOS ? 'Download on iOS' : 'Download App';
 
   return (
     <>
@@ -54,11 +54,11 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         type="button"
         onClick={handleClick}
         className={buttonClasses}
-        aria-label="Install SmartProcure App"
-        title="Install SmartProcure App on your device"
+        aria-label="Download SmartProcure App"
+        title="Download SmartProcure App"
       >
-        <Download className="h-3.5 w-3.5 shrink-0" />
-        <span className={variant === 'compact' ? 'hidden sm:inline' : ''}>{label}</span>
+        <Download className={variant === 'full' ? 'h-3.5 w-3.5 shrink-0' : 'h-4 w-4'} />
+        {variant === 'full' && <span>{label}</span>}
       </button>
 
       {showGuide &&
