@@ -333,11 +333,6 @@ export const StateProcurementAnalysis: React.FC<StateProcurementAnalysisProps> =
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               {assignedState} Procurement Analysis
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 max-w-3xl">
-              Live multi-dimensional analytics derived directly from registered{' '}
-              <strong className="text-slate-800 dark:text-neutral-200">{assignedState}</strong> Mandis and farmer tokens:
-              7-day grain throughput, crop distribution, DBT direct farmer payments, and yard queue loads.
-            </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">

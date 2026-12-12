@@ -27,7 +27,13 @@ import { notificationService } from '../../services/notificationService';
 import { LANGUAGES, SupportedLanguage, normalizeLanguage } from '../../i18n';
 import { useTranslation } from 'react-i18next';
 import { HelpModal } from '../landing/HelpModal';
-import { PWAInstallButton } from '../common/PWAInstallButton';
+
+const LANG_SHORT_LABELS: Record<SupportedLanguage, string> = {
+  en: 'EN',
+  hi: 'हिं',
+  pa: 'ਪੰ',
+  bn: 'বা',
+};
 
 interface FarmerLayoutProps {
   children: React.ReactNode;
@@ -202,9 +208,6 @@ export const FarmerLayout: React.FC<FarmerLayoutProps> = ({ children }) => {
               )}
             </Link>
 
-            {/* Install SmartProcure App (PWA) */}
-            <PWAInstallButton variant="compact" darkMode={darkMode} />
-
             {/* Demo Videos / Help & Support */}
             <button
               type="button"
@@ -228,13 +231,13 @@ export const FarmerLayout: React.FC<FarmerLayoutProps> = ({ children }) => {
                   setLangDropdownOpen(!langDropdownOpen);
                   setProfileDropdownOpen(false);
                 }}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-slate-700 dark:text-neutral-200 hover:bg-slate-50 dark:hover:bg-neutral-900 text-xs font-semibold transition-colors"
+                className="flex items-center gap-1 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-slate-700 dark:text-neutral-200 hover:bg-slate-50 dark:hover:bg-neutral-900 text-xs font-semibold transition-colors cursor-pointer"
                 aria-label="Select Language"
+                title={LANGUAGES.find((l) => l.code === currentLang)?.nativeName || 'English'}
               >
-                <Globe className="h-3.5 w-3.5 text-slate-500 dark:text-neutral-400" />
-                <span className="hidden sm:inline">
-                  {LANGUAGES.find((l) => l.code === currentLang)?.nativeName || 'English'}
-                </span>
+                <Globe className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                <span>{LANG_SHORT_LABELS[currentLang]}</span>
+                <ChevronDown className="h-3 w-3 text-slate-400 shrink-0" />
               </button>
 
               {langDropdownOpen && (
@@ -381,8 +384,6 @@ export const FarmerLayout: React.FC<FarmerLayoutProps> = ({ children }) => {
 
           {/* Account & Logout in Sidebar */}
           <div className="p-4 border-t border-slate-200 dark:border-neutral-800 space-y-2">
-            <PWAInstallButton variant="full" darkMode={darkMode} />
-
             <button
               type="button"
               onClick={() => {
@@ -454,12 +455,6 @@ export const FarmerLayout: React.FC<FarmerLayoutProps> = ({ children }) => {
               </div>
 
               <div className="p-4 border-t border-slate-200 dark:border-neutral-800 space-y-2">
-                <PWAInstallButton
-                  variant="full"
-                  darkMode={darkMode}
-                  onActionComplete={() => setMobileMenuOpen(false)}
-                />
-
                 <button
                   type="button"
                   onClick={() => {

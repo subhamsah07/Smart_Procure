@@ -267,7 +267,7 @@ export const Register: React.FC = () => {
 
   return (
     <div
-      className={`min-h-screen w-full relative flex flex-col justify-between py-6 sm:py-10 px-4 sm:px-6 overflow-x-hidden transition-colors duration-200 ${
+      className={`min-h-screen w-full relative flex flex-col justify-start py-6 sm:py-10 px-4 sm:px-6 overflow-x-hidden transition-colors duration-200 ${
         darkMode ? 'bg-black text-neutral-100' : 'bg-slate-900 text-slate-900'
       }`}
     >
@@ -292,7 +292,7 @@ export const Register: React.FC = () => {
       </div>
 
       {/* TOP BRAND HEADER & QUICK CONTROLS (THEME & LANGUAGE) */}
-      <header className="relative z-10 w-full max-w-xl mx-auto mb-4 flex items-center justify-between">
+      <header className="relative z-10 w-full max-w-xl mx-auto mb-6 sm:mb-8 flex items-center justify-between">
         <Link to="/" className="inline-flex items-center gap-3 group">
           <SmartProcureLogo size={40} />
           <div>

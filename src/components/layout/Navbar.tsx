@@ -2,7 +2,6 @@ import * as React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Globe,
-  Shield,
   Menu,
   X,
   ArrowRight,
@@ -21,6 +20,76 @@ import { SmartProcureLogo } from '../ui/SmartProcureLogo';
 import { HelpModal } from '../landing/HelpModal';
 import { IvrSupportModal } from '../landing/IvrSupportModal';
 import { PWAInstallButton } from '../common/PWAInstallButton';
+
+const LANG_SHORT_LABELS: Record<SupportedLanguage, string> = {
+  en: 'EN',
+  hi: 'हिं',
+  pa: 'ਪੰ',
+  bn: 'বা',
+};
+
+const FARMER_SHORT_LABELS: Record<SupportedLanguage, string> = {
+  en: 'Farmer',
+  hi: 'किसान',
+  pa: 'ਕਿਸਾਨ',
+  bn: 'কৃষক',
+};
+
+const ADMIN_SHORT_LABELS: Record<SupportedLanguage, string> = {
+  en: 'Admin',
+  hi: 'एडमिन',
+  pa: 'ਐਡਮਿਨ',
+  bn: 'অ্যাডমিন',
+};
+
+const IVR_SHORT_LABELS: Record<SupportedLanguage, string> = {
+  en: 'IVR',
+  hi: 'IVR',
+  pa: 'IVR',
+  bn: 'IVR',
+};
+
+const HELP_SHORT_LABELS: Record<SupportedLanguage, string> = {
+  en: 'Help',
+  hi: 'मदद',
+  pa: 'ਮਦਦ',
+  bn: 'সাহায্য',
+};
+
+const FarmerIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M8 7a4 4 0 0 1 8 0" />
+    <path d="M4 7.5c2.5 1 13.5 1 16 0" />
+    <path d="M8.5 8.5v2a3.5 3.5 0 0 0 7 0v-2" />
+    <path d="M5 20a7 7 0 0 1 14 0" />
+  </svg>
+);
+
+const AdminIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M12 2.5 4.5 5.5v5.5c0 4.8 3.2 9.1 7.5 10.5 4.3-1.4 7.5-5.7 7.5-10.5V5.5L12 2.5Z" />
+    <circle cx="12" cy="9.5" r="2.2" />
+    <path d="M8.2 15.8a4.2 4.2 0 0 1 7.6 0" />
+  </svg>
+);
 
 export interface NavbarProps {
   darkMode?: boolean;
@@ -127,16 +196,17 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
                   setLangDropdownOpen(!langDropdownOpen);
                   setHelpDropdownOpen(false);
                 }}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                className={`flex items-center gap-1 px-2 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                   darkMode
                     ? 'border-neutral-800 bg-neutral-900 text-slate-200 hover:bg-neutral-800'
                     : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
                 aria-label="Select Language"
+                title={LANGUAGES.find((l) => l.code === currentLang)?.nativeName || 'English'}
               >
-                <Globe className="h-3.5 w-3.5 text-emerald-500" />
-                <span>{LANGUAGES.find((l) => l.code === currentLang)?.nativeName || 'English'}</span>
-                <ChevronDown className="h-3 w-3 text-slate-400" />
+                <Globe className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                <span>{LANG_SHORT_LABELS[currentLang]}</span>
+                <ChevronDown className="h-3 w-3 text-slate-400 shrink-0" />
               </button>
 
               {langDropdownOpen && (
@@ -191,13 +261,16 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
             <Link to="/login">
               <button
                 type="button"
-                className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors border cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors border cursor-pointer whitespace-nowrap ${
                   darkMode
                     ? 'border-neutral-800 bg-neutral-900 text-slate-200 hover:bg-neutral-800 hover:border-emerald-800'
                     : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-emerald-300'
                 }`}
+                aria-label={t('landing.farmerLogin', 'Farmer Login')}
+                title={t('landing.farmerLogin', 'Farmer Login')}
               >
-                {t('landing.farmerLogin', 'Farmer Login')}
+                <FarmerIcon className="h-4 w-4 text-emerald-500 shrink-0" />
+                <span>{FARMER_SHORT_LABELS[currentLang]}</span>
               </button>
             </Link>
 
@@ -205,15 +278,16 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
             <Link to="/admin/login">
               <button
                 type="button"
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
                   darkMode
                     ? 'border-neutral-800 bg-neutral-900 text-slate-200 hover:border-emerald-700 hover:text-emerald-400'
                     : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-700'
                 }`}
-                aria-label="Open Admin Portal"
+                aria-label={t('nav.adminLogin', 'Admin Login')}
+                title={t('nav.adminLogin', 'Admin Login')}
               >
-                <Shield className="h-3.5 w-3.5 text-emerald-500" />
-                <span>{t('nav.adminLogin', 'Admin Login')}</span>
+                <AdminIcon className="h-4 w-4 text-emerald-500 shrink-0" />
+                <span>{ADMIN_SHORT_LABELS[currentLang]}</span>
               </button>
             </Link>
 
@@ -225,7 +299,7 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
                 setHelpDropdownOpen(false);
                 setLangDropdownOpen(false);
               }}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
                 darkMode
                   ? 'border-neutral-800 bg-neutral-900 text-slate-200 hover:border-emerald-700 hover:text-emerald-400'
                   : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-700'
@@ -233,8 +307,8 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
               aria-label="Open IVR Support and Helpline Info"
               title="Toll-Free IVR Kisan Helpline 1800-180-1551"
             >
-              <PhoneCall className="h-3.5 w-3.5 text-emerald-500" />
-              <span>{t('nav.ivrSupport', 'IVR Support')}</span>
+              <PhoneCall className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+              <span>{IVR_SHORT_LABELS[currentLang]}</span>
             </button>
 
             {/* 6. Help Button (with dropdown: Contact Us + Feedback + IVR Helpline) */}
@@ -245,7 +319,7 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
                   setHelpDropdownOpen(!helpDropdownOpen);
                   setLangDropdownOpen(false);
                 }}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
                   helpDropdownOpen
                     ? 'border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/80 dark:text-emerald-300'
                     : darkMode
@@ -253,10 +327,11 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
                     : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300'
                 }`}
                 aria-label="Open Help and Feedback"
+                title={t('nav.help', 'Help & Support')}
               >
-                <HelpCircle className="h-3.5 w-3.5 text-emerald-500" />
-                <span>{t('nav.help', 'Help')}</span>
-                <ChevronDown className="h-3 w-3 text-slate-400" />
+                <HelpCircle className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
+                <span>{HELP_SHORT_LABELS[currentLang]}</span>
+                <ChevronDown className="h-3 w-3 text-slate-400 shrink-0" />
               </button>
 
               {helpDropdownOpen && (
@@ -319,9 +394,6 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
               )}
             </div>
 
-            {/* Download App Button */}
-            <PWAInstallButton variant="navbar" darkMode={darkMode} />
-
             {/* Quick Link to Farmer Dashboard */}
             <Link to="/dashboard" className="ml-1">
               <button
@@ -332,6 +404,9 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </Link>
+
+            {/* Download App Button */}
+            <PWAInstallButton variant="navbar" darkMode={darkMode} />
           </div>
 
           {/* Mobile Right Controls */}
@@ -407,11 +482,12 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
               <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="w-full">
                 <button
                   type="button"
-                  className={`w-full py-2.5 text-xs font-bold rounded-lg border text-center ${
+                  className={`w-full flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-bold rounded-lg border text-center ${
                     darkMode ? 'border-neutral-800 bg-neutral-900 text-slate-200' : 'border-slate-300 bg-white text-slate-800'
                   }`}
                 >
-                  {t('landing.farmerLogin', 'Farmer Login')}
+                  <FarmerIcon className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span>{FARMER_SHORT_LABELS[currentLang]}</span>
                 </button>
               </Link>
 
@@ -424,8 +500,8 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode = false, onToggleTheme 
                       : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
                   }`}
                 >
-                  <Shield className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                  <span>{t('nav.adminLogin', 'Admin Login')}</span>
+                  <AdminIcon className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span>{ADMIN_SHORT_LABELS[currentLang]}</span>
                 </div>
               </Link>
 

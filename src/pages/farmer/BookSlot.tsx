@@ -18,7 +18,7 @@ import {
   ArrowLeft,
   Share2
 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../../components/ui/Card';
+import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { Badge } from '../../components/ui/Badge';
@@ -548,9 +548,6 @@ export const BookSlot: React.FC = () => {
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           {t('bookSlot.title', 'Book Procurement Slot')}
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-          {t('bookSlot.subtitle', { state: farmerState, defaultValue: `Select foodgrain commodity, declared harvest quantity, and preferred arrival window for ${farmerState}` })}
-        </p>
       </div>
 
       {/* ERROR ALERT BANNER */}
@@ -588,9 +585,6 @@ export const BookSlot: React.FC = () => {
               </span>
             </div>
             <CardTitle className="text-base">{t('bookSlot.step1Heading', 'Select Foodgrain Commodity')}</CardTitle>
-            <CardDescription>
-              {t('bookSlot.step1Desc', { state: farmerState, defaultValue: `Real-time Minimum Support Price (MSP) benchmarks for the 2026 procurement cycle in ${farmerState}.` })}
-            </CardDescription>
           </CardHeader>
 
           <CardContent className="space-y-4">
@@ -662,9 +656,6 @@ export const BookSlot: React.FC = () => {
               {t('bookSlot.step2Title', 'Step 2: Centre & Preferred Schedule')}
             </span>
             <CardTitle className="text-base">{t('bookSlot.step2Heading', 'Mandi Yard & Arrival Window')}</CardTitle>
-            <CardDescription>
-              {t('bookSlot.step2Desc', 'Select your nearby procurement yard and time preference. Real-time availability is checked directly against mandi daily capacity.')}
-            </CardDescription>
           </CardHeader>
 
           <CardContent className="space-y-4">

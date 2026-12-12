@@ -309,13 +309,6 @@ export const Home: React.FC = () => {
               >
                 {t('landing.whyTitle', 'Why SmartProcure?')}
               </h2>
-              <p
-                className={`text-sm sm:text-base font-semibold ${
-                  darkMode ? 'text-slate-300' : 'text-slate-700'
-                }`}
-              >
-                {t('landing.whySubtitle', "Engineered specifically to dismantle mandi congestion, stop illegal cuts, and restore dignity to India's Annadatas.")}
-              </p>
             </div>
 
             {/* 3x2 Grid (6 Blocks) featuring previous points with high-impact colors */}
@@ -410,13 +403,6 @@ export const Home: React.FC = () => {
               >
                 {t('landing.faqTitle', 'Frequently Asked Questions')}
               </h2>
-              <p
-                className={`text-sm sm:text-base font-semibold ${
-                  darkMode ? 'text-slate-300' : 'text-slate-700'
-                }`}
-              >
-                {t('landing.faqSubtitle', 'Everything you need to know about slot booking, token passes, weighbridge protocol, and DBT payments.')}
-              </p>
             </div>
 
             {/* Accordion List */}
@@ -503,13 +489,6 @@ export const Home: React.FC = () => {
                   >
                     {t('landing.contactSupportTitle', 'Contact Support & Grievance Cell')}
                   </h3>
-                  <p
-                    className={`text-xs sm:text-sm font-semibold leading-relaxed ${
-                      darkMode ? 'text-slate-300' : 'text-slate-700'
-                    }`}
-                  >
-                    {t('landing.contactSupportSubtitle', 'Have questions about procurement slots, weighbridge calibration, or direct benefit transfer (DBT)? Reach out to our dedicated support team directly.')}
-                  </p>
 
                   <div className="pt-2 space-y-3">
                     <div className="flex items-center gap-3">

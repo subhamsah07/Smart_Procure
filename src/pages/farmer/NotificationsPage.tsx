@@ -60,9 +60,6 @@ export const NotificationsPage: React.FC = () => {
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             {t('notifications.title', 'Operational Notifications')}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            {t('notifications.subtitle', 'Arrival updates, weighbridge speed advisories, and procurement completion notices')}
-          </p>
         </div>
 
         {notifications.length > 0 && (
@@ -99,12 +96,6 @@ export const NotificationsPage: React.FC = () => {
             <h3 className="text-base font-bold text-slate-800 dark:text-white">
               {t('notifications.emptyTitle', 'No notifications yet')}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-neutral-400 max-w-sm">
-              {t(
-                'notifications.emptyDesc',
-                'You will receive real-time notifications here when your slot is booked, procurement is completed, and payment is processed.'
-              )}
-            </p>
           </div>
         </div>
       ) : (

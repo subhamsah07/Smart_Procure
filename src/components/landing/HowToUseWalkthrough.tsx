@@ -76,13 +76,6 @@ export const HowToUseWalkthrough: React.FC<HowToUseWalkthroughProps> = ({ darkMo
           >
             {ui.sectionTitle}
           </h2>
-          <p
-            className={`text-xs sm:text-sm md:text-base font-semibold max-w-2xl mx-auto leading-relaxed ${
-              darkMode ? 'text-neutral-300' : 'text-slate-700'
-            }`}
-          >
-            {ui.sectionSubtitle}
-          </p>
 
           {/* Desktop View Mode Toggle (Shown only on md screens and up) */}
           <div className="hidden md:inline-flex mt-6 p-1 rounded-2xl border bg-black/5 dark:bg-neutral-900 border-slate-200 dark:border-neutral-800">
